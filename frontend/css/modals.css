@@ -1,0 +1,1275 @@
+
+/* ================================================================
+   STANDARD SYSTEM MODALS — Global styles
+   ================================================================ */
+
+#modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 24px;
+}
+
+#modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#modal {
+    background: #fff;
+    width: 500px;
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 24px;
+    box-shadow: 
+        0 20px 50px -12px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95) translateY(10px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#modal-overlay.visible #modal {
+    transform: scale(1) translateY(0);
+}
+
+#modal.modal-lg { width: 800px; }
+#modal.modal-xl { width: 1140px; }
+
+/* ── Modal Header ────────────────────────────────────── */
+.modal-header {
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--color-neutral-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+#modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-neutral-800);
+    letter-spacing: -0.01em;
+}
+
+#modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    background: var(--color-neutral-50);
+    color: var(--color-neutral-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#modal-close:hover {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-600);
+    transform: rotate(90deg);
+}
+
+/* ── Modal Body ──────────────────────────────────────── */
+#modal-body {
+    padding: 28px;
+    overflow-y: auto;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-neutral-600);
+}
+
+/* Form refinement inside modals */
+#modal-body form .form-group {
+    margin-bottom: 20px;
+}
+
+#modal-body .form-label {
+    font-weight: 600;
+    color: var(--color-neutral-500);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+#modal-body .form-input,
+#modal-body .form-select {
+    border-radius: 12px;
+    border-color: var(--color-neutral-200);
+    background: var(--color-neutral-50);
+    font-weight: 500;
+}
+
+#modal-body .form-input:focus {
+    background: #fff;
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 4px var(--color-primary-50);
+}
+
+/* ── Modal Footer ────────────────────────────────────── */
+#modal-footer {
+    padding: 16px 28px;
+    background: var(--color-neutral-50);
+    border-top: 1px solid var(--color-neutral-100);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* ── Confirmation Specifics ────────────────────────────── */
+.confirm-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.confirm-icon.icon-warning { background: var(--color-warning-50); color: var(--color-warning-600); }
+.confirm-icon.icon-danger  { background: var(--color-danger-50);  color: var(--color-danger-600);  }
+.confirm-icon.icon-info    { background: var(--color-info-50);    color: var(--color-info-600);    }
+
+.confirm-message {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-neutral-800);
+    margin-bottom: 0;
+}
+
+/* ── Step-by-Step Wizard (Modals) ────────────── */
+.wizard-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin: -24px -24px 32px -24px;
+    padding: 32px 15% 20px 15%;
+    position: relative;
+    background: linear-gradient(180deg, var(--color-neutral-50) 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--color-neutral-100);
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.wizard-connector {
+    display: none; 
+}
+
+.wizard-header::before {
+    content: '';
+    position: absolute;
+    top: 45px; /* 32px padding-top + 13px (midpoint of 28px icon) */
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: var(--color-neutral-200);
+    z-index: 1;
+}
+
+.wizard-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-neutral-400);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s;
+}
+
+.wizard-step-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--color-neutral-200);
+    color: var(--color-neutral-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 0 6px #fff; 
+}
+
+.wizard-step.active {
+    color: var(--color-neutral-900);
+    transform: translateY(-2px);
+}
+
+.wizard-step.active .wizard-step-icon {
+    border-color: var(--color-primary-600);
+    background: var(--color-primary-600);
+    color: #fff;
+    /* Soft glowing ring around the active step */
+    box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--color-primary-50);
+}
+
+.wizard-step.completed {
+    color: var(--color-neutral-600);
+}
+
+.wizard-step.completed .wizard-step-icon {
+    border-color: var(--color-success-500);
+    background: var(--color-success-50);
+    color: var(--color-success-600);
+}
+
+.wizard-pane {
+    animation: pmcFadeInUp 0.3s ease;
+}
+
+/* Polished Wizard Inputs */
+.wizard-pane .form-input, 
+.wizard-pane .form-select {
+    background: #fff;
+    border: 1px solid var(--color-neutral-200);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    transition: all 0.2s;
+}
+
+.wizard-pane .form-input:focus, 
+.wizard-pane .form-select:focus {
+    background: #fff;
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 4px var(--color-primary-50);
+}
+
+/* File Upload Dropzone */
+.file-upload-dropzone {
+    border: 2px dashed var(--color-neutral-300);
+    border-radius: var(--radius-md);
+    background: var(--color-neutral-50);
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+.file-upload-dropzone:hover {
+    border-color: var(--color-primary-400);
+    background: var(--color-primary-50);
+}
+
+/* Custom Select Dropdowns */
+.custom-select-wrapper { position: relative; }
+.custom-select-trigger {
+    background: #fff;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-neutral-800);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    transition: all 0.2s;
+}
+.custom-select-trigger:hover {
+    border-color: var(--color-primary-300);
+}
+.custom-select-trigger.open {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 4px var(--color-primary-50);
+}
+.custom-select-trigger .lucide {
+    color: var(--color-neutral-400);
+    transition: transform 0.2s;
+}
+.custom-select-trigger.open .lucide {
+    transform: rotate(180deg);
+}
+.custom-select-trigger.disabled-trigger {
+    background: var(--color-neutral-50);
+    color: var(--color-neutral-500);
+    cursor: default;
+    pointer-events: none;
+}
+.custom-select-trigger.disabled-trigger .lucide {
+    color: var(--color-neutral-300);
+}
+
+.custom-select-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 6px;
+}
+.custom-select-item {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: all 0.15s;
+    color: var(--color-neutral-700);
+}
+.custom-select-item:last-child { margin-bottom: 0; }
+.custom-select-item:hover {
+    background: var(--color-neutral-100);
+}
+.custom-select-item.selected {
+    background: var(--color-primary-50);
+    color: var(--color-primary-700);
+    font-weight: 600;
+}
+
+/* ================================================================
+   PARTY MASTER CARD — Full slide-over panel
+   ================================================================ */
+
+/* ── Slide-over overlay (Strong Glassmorphism) ────────────────── */
+.pmc-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: var(--z-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s;
+}
+
+.pmc-overlay.pmc-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ── Panel (Premium shadow & slide) ─────────────────────────── */
+.pmc-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 720px;
+    max-width: 100vw;
+    background: #fff;
+    box-shadow: -20px 0 60px -15px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: calc(var(--z-overlay) + 1);
+    overflow: hidden;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pmc-overlay.pmc-visible .pmc-panel {
+    transform: translateX(0);
+}
+
+/* ── Header (Matching Sidebar Dark Theme) ────────────────────── */
+.pmc-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--color-neutral-900);
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.pmc-header::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.pmc-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.pmc-party-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-neutral-0);
+    margin: 0 0 6px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.pmc-party-email {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pmc-close-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+.pmc-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* ── Stats Metric Cards (Top Level) ─────────────────────────── */
+.pmc-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.pmc-metric-card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 12px;
+    color: #fff;
+    backdrop-filter: blur(4px);
+}
+
+.pmc-metric-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+}
+
+.pmc-metric-value {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* ── Tabs (Floating Island Design) ──────────────────────────── */
+.pmc-tabs-container {
+    padding: 0 16px;
+    background: #fff;
+    border-bottom: 1px solid var(--color-neutral-100);
+}
+
+.pmc-tabs {
+    display: flex;
+    background: var(--color-neutral-50);
+    padding: 4px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.pmc-tab {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-neutral-500);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.pmc-tab:hover { color: var(--color-neutral-900); }
+
+.pmc-tab.pmc-tab-active {
+    background: var(--color-neutral-0);
+    color: var(--color-neutral-900);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Content Area with Smooth Entrances ──────────────────────── */
+.pmc-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+    background: var(--color-neutral-0);
+}
+
+@keyframes pmcFadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.pmc-pane.pmc-pane-active {
+    display: block;
+    animation: pmcFadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pmc-pane { display: none; }
+
+/* ── Info Grid (Modernized) ─────────────────────────────────── */
+.pmc-section-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-neutral-900);
+    margin: 32px 0 16px;
+    display: block;
+    opacity: 0.9;
+}
+
+.pmc-section-label:first-child { margin-top: 0; }
+
+.pmc-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.pmc-info-item {
+    background: var(--color-neutral-50);
+    border: 1px solid var(--color-neutral-100);
+    border-radius: 12px;
+    padding: 14px;
+    transition: border-color 0.2s;
+}
+
+.pmc-info-item:hover {
+    border-color: var(--color-primary-200);
+}
+
+.pmc-info-item-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-neutral-500);
+    margin-bottom: 6px;
+}
+
+.pmc-info-item-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-neutral-800);
+    word-break: break-all;
+}
+
+/* ── Action Dashboard ───────────────────────────────────────── */
+.pmc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pmc-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.pmc-btn-primary {
+    background: var(--color-neutral-900);
+    color: var(--color-neutral-0);
+    box-shadow: var(--shadow-md);
+}
+
+.pmc-btn-primary:hover {
+    background: #000;
+    transform: translateY(-1.5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.pmc-btn-secondary {
+    background: var(--color-neutral-0);
+    color: var(--color-neutral-700);
+    border-color: var(--color-neutral-200);
+}
+
+.pmc-btn-secondary:hover {
+    background: var(--color-neutral-50);
+    border-color: var(--color-neutral-300);
+}
+
+.pmc-btn-success {
+    background: var(--color-success-50);
+    color: var(--color-success-700);
+    border-color: var(--color-success-100);
+}
+
+.pmc-btn-danger {
+    background: var(--color-danger-50);
+    color: var(--color-danger-700);
+    border-color: var(--color-danger-100);
+}
+
+.pmc-btn-warning {
+    background: var(--color-warning-50);
+    color: var(--color-warning-600);
+    border-color: var(--color-warning-100);
+}
+
+.pmc-btn-info {
+    background: var(--color-info-50);
+    color: var(--color-info-600);
+    border-color: var(--color-info-100);
+}
+
+/* ── Email Thread Visualizer ────────────────────────────────── */
+.pmc-trail-item {
+    position: relative;
+    display: flex;
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+.pmc-trail-item::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: -10px;
+    width: 2px;
+    background: var(--color-neutral-100);
+    z-index: 1;
+}
+
+.pmc-trail-item:last-child::before { display: none; }
+
+.pmc-trail-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-neutral-0);
+    border: 1px solid var(--color-neutral-200);
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.avatar-out { color: var(--color-primary-600); border-color: var(--color-primary-200); }
+.avatar-in { color: var(--color-success-600); border-color: var(--color-success-200); }
+
+.pmc-trail-body { flex: 1; min-width: 0; }
+
+.pmc-trail-card {
+    background: var(--color-neutral-50);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.pmc-trail-card:hover {
+    background: var(--color-neutral-0);
+    border-color: var(--color-primary-300);
+    box-shadow: var(--shadow-md);
+}
+
+.pmc-trail-card-header {
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-neutral-100);
+    background: rgba(0,0,0,0.02);
+}
+
+.pmc-trail-direction-badge {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+}
+
+.badge-sent { background: var(--color-primary-50); color: var(--color-primary-700); }
+.badge-received { background: var(--color-success-50); color: var(--color-success-700); }
+
+.pmc-trail-date { font-size: 11px; color: var(--color-neutral-400); }
+
+.pmc-trail-card-body { padding: 12px 14px; }
+
+.pmc-trail-subject {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-neutral-800);
+    margin-bottom: 4px;
+}
+
+.pmc-trail-from { font-size: 11px; color: var(--color-neutral-500); margin-bottom: 10px; }
+
+.pmc-trail-preview {
+    font-size: 13px;
+    color: var(--color-neutral-600);
+    line-height: 1.6;
+    background: var(--color-neutral-0);
+    border: 1px solid var(--color-neutral-100);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.pmc-trail-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.pmc-trail-attachment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--color-neutral-0);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-neutral-700);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.pmc-trail-attachment-link:hover {
+    border-color: var(--color-primary-400);
+    background: var(--color-primary-50);
+    color: var(--color-primary-700);
+    box-shadow: var(--shadow-sm);
+}
+
+.pmc-trail-attachment-link i {
+    color: var(--color-primary-500);
+}
+
+/* ── Evidence Vault Banner ──────────────────────────────────── */
+.pmc-vault-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--color-info-50) 0%, #fff 100%);
+    border: 1px solid var(--color-info-100);
+    border-radius: 16px;
+    margin-top: 12px;
+}
+
+.pmc-vault-icon {
+    width: 48px; height: 48px;
+    background: var(--color-neutral-0);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-info-600);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+/* ── Compose Form ───────────────────────────────────────────── */
+.pmc-compose {
+    background: var(--color-neutral-50);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.pmc-compose-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-neutral-800);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pmc-compose-input {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.pmc-compose-input:focus {
+    outline: none;
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 3px var(--color-primary-50);
+}
+
+/* ── Skeleton Loaders ───────────────────────────────────────── */
+@keyframes pmcSkeleton {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.pmc-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: pmcSkeleton 1.5s infinite;
+    border-radius: 8px;
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.pmc-footer {
+    padding: 16px 28px;
+    background: var(--color-neutral-50);
+    border-top: 1px solid var(--color-neutral-100);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* ── Loading state ──────────────────────────────────────────── */
+.pmc-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    gap: 12px;
+    color: var(--color-neutral-500);
+}
+
+/* ================================================================
+   UPLOAD WIZARD MODAL
+   ================================================================ */
+
+.upload-wizard-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.upload-step {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--color-neutral-50);
+}
+
+.step-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-active {
+    border-color: var(--color-primary-400);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.step-active .step-header {
+    background: #fff;
+}
+
+.step-active .step-badge {
+    background: var(--color-primary-100);
+    color: var(--color-primary-700);
+}
+
+.step-completed .step-badge {
+    background: var(--color-success-100);
+    color: var(--color-success-700);
+}
+
+.step-disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    border-color: var(--color-neutral-200);
+}
+
+.step-disabled .step-badge {
+    background: var(--color-neutral-200);
+    color: var(--color-neutral-500);
+}
+
+.step-content {
+    padding: 0 20px 20px 64px;
+}
+
+.step-collapsed .step-content {
+    display: none;
+}
+
+.step-header .flex-1 {
+    flex: 1;
+    min-width: 0;
+}
+
+.step-header h3 {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-neutral-800);
+}
+
+.step-header p {
+    margin: 4px 0 0 0;
+}
+
+/* ── Dropzone ───────────────────────────────────────────────── */
+.dropzone {
+    border: 2px dashed var(--color-neutral-300);
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--color-neutral-50);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.dropzone:hover:not(.disabled) {
+    border-color: var(--color-primary-400);
+    background: var(--color-primary-50);
+}
+
+.dropzone.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.dropzone-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--color-neutral-400);
+    margin: 0 auto 12px;
+}
+
+/* ================================================================
+   REMINDER PANEL — Candidates table + level badges
+   ================================================================ */
+
+/* Level badge pill */
+.reminder-level-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+    /* default neutral */
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-700);
+    border: 1px solid var(--color-neutral-200);
+}
+
+.reminder-level-badge--l1 {
+    background: var(--color-info-50);
+    color: var(--color-info-700);
+    border-color: var(--color-info-200);
+}
+
+.reminder-level-badge--l2 {
+    background: var(--color-warning-50);
+    color: var(--color-warning-700);
+    border-color: var(--color-warning-200);
+}
+
+.reminder-level-badge--l3 {
+    background: var(--color-danger-50);
+    color: var(--color-danger-700);
+    border-color: var(--color-danger-200);
+}
+
+/* Reminder "due" pills in table */
+.reminder-due-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-600);
+    border: 1px solid var(--color-neutral-200);
+}
+
+.reminder-due-pill--overdue {
+    background: var(--color-danger-50);
+    color: var(--color-danger-700);
+    border-color: var(--color-danger-200);
+}
+
+/* Reminder timing badge in party table */
+.reminder-timing-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-500);
+    border: 1px solid var(--color-neutral-200);
+}
+
+.reminder-timing-badge--reminded {
+    background: var(--color-warning-50);
+    color: var(--color-warning-700);
+    border-color: var(--color-warning-200);
+}
+
+/* Reminder send button */
+.btn-reminder {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #D97706;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+    color: #fff;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.btn-reminder:hover {
+    background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    transform: translateY(-1px);
+}
+
+.btn-reminder:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Reminder panel container */
+.reminder-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Stats info bar */
+.reminder-panel-info-bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 18px;
+    background: var(--color-neutral-50);
+    border: 1px solid var(--color-neutral-100);
+    border-radius: 12px;
+}
+
+.reminder-panel-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.reminder-panel-stat-val {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-neutral-800);
+    line-height: 1;
+}
+
+.reminder-panel-stat-lbl {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-neutral-500);
+}
+
+.reminder-panel-stat--overdue .reminder-panel-stat-val {
+    color: var(--color-danger-600);
+}
+
+.reminder-panel-template-badge {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background: var(--color-primary-50);
+    color: var(--color-primary-700);
+    border: 1px solid var(--color-primary-100);
+    border-radius: var(--radius-full);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Controls bar */
+.reminder-panel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.reminder-overdue-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-neutral-600);
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Table scroll wrapper */
+.reminder-panel-table-wrap {
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 12px;
+    overflow: auto;
+    max-height: 420px;
+}
+
+/* Candidate table */
+.reminder-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.reminder-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 10px 12px;
+    background: var(--color-neutral-50);
+    border-bottom: 1px solid var(--color-neutral-200);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-neutral-500);
+    white-space: nowrap;
+}
+
+.reminder-table tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--color-neutral-100);
+    vertical-align: middle;
+    color: var(--color-neutral-700);
+}
+
+.reminder-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.reminder-table .cell-checkbox {
+    width: 36px;
+    text-align: center;
+    padding: 8px;
+}
+
+/* Row states */
+.reminder-row--overdue {
+    background: rgba(254, 242, 242, 0.5);
+}
+
+.reminder-row--approaching {
+    background: rgba(255, 251, 235, 0.5);
+}
+
+.reminder-row:hover td {
+    background: var(--color-neutral-50);
+}
+
+/* Footer count line */
+.reminder-panel-footer-info {
+    font-size: 12px;
+    color: var(--color-neutral-500);
+    text-align: right;
+    padding-top: 4px;
+}
+
+/* Empty trail */
+.pmc-trail-empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--color-neutral-500);
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Database & Config
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+backend/data/config.enc
+backend/data/backups/
+
+# Audit Evidence (user data - never commit)
+AuditEvidence/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Build
+dist/
+build/
+release/
+
+# Electron / Node
+electron/node_modules/
+electron/package-lock.json

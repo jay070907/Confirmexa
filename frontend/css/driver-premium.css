@@ -1,0 +1,285 @@
+/**
+ * Confirmexa Tour CSS — Premium Edition
+ *
+ * CRITICAL RULE: Never set border/border-color/background on .driver-popover-arrow
+ * The triangle is built with CSS border tricks — any override breaks the geometry.
+ */
+
+/* ── Card wrapper ────────────────────────────────────────────────────────── */
+.driver-popover {
+    padding: 0 !important;
+    min-width: 430px !important;
+    max-width: 480px !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.08),
+        0 8px 16px -4px rgba(15, 23, 42, 0.12),
+        0 32px 64px -12px rgba(15, 23, 42, 0.4) !important;
+}
+
+/* ── Dark gradient header ────────────────────────────────────────────────── */
+.driver-popover-title {
+    display: block !important;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3655 100%) !important;
+    color: #f1f5f9 !important;
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    padding: 18px 52px 18px 20px !important;
+    margin: 0 !important;
+    letter-spacing: -0.01em !important;
+    border: none !important;
+    position: relative !important;
+}
+
+/* Subtle accent line under title */
+.driver-popover-title::after {
+    content: '' !important;
+    display: block !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, #0ea5e9 0%, #6366f1 60%, transparent 100%) !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+}
+
+/* ── Close (X) button — visible in dark header ──────────────────────────── */
+.driver-popover-close-btn {
+    top: 12px !important;
+    right: 12px !important;
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 30px !important;
+    text-align: center !important;
+    font-size: 18px !important;
+    color: #64748b !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    z-index: 1 !important;
+    transition: all 0.15s !important;
+}
+.driver-popover-close-btn:hover {
+    color: #f1f5f9 !important;
+    background: rgba(255,255,255,0.15) !important;
+}
+
+/* ── Description body ──────────────────────────────────────────────────── */
+.driver-popover-description {
+    display: block !important;
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    color: #334155 !important;
+    padding: 18px 20px 8px 20px !important;
+    margin: 0 !important;
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.driver-popover-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 12px 20px 16px 20px !important;
+    margin: 0 !important;
+    background: #f8fafc !important;
+    border-top: 1px solid #e2e8f0 !important;
+    gap: 12px !important;
+}
+
+/* ── Progress text ────────────────────────────────────────────────────── */
+.driver-popover-progress-text {
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #94a3b8 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+}
+
+/* ── Navigation buttons container ────────────────────────────────────── */
+.driver-popover-navigation-btns {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+/* ── Button base reset ────────────────────────────────────────────────── */
+.driver-popover-footer button {
+    font-family: 'Inter', -apple-system, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    padding: 8px 18px !important;
+    border-radius: 8px !important;
+    line-height: 1.2 !important;
+    cursor: pointer !important;
+    text-shadow: none !important;
+    transition: all 0.18s ease !important;
+    white-space: nowrap !important;
+}
+
+/* ── Previous button ─────────────────────────────────────────────────── */
+.driver-popover-prev-btn {
+    background: #ffffff !important;
+    color: #64748b !important;
+    border: 1px solid #cbd5e1 !important;
+}
+.driver-popover-prev-btn:hover {
+    background: #f1f5f9 !important;
+    color: #1e293b !important;
+    border-color: #94a3b8 !important;
+}
+
+/* ── Next / Done button ──────────────────────────────────────────────── */
+.driver-popover-next-btn {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3655 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #0f172a !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2) !important;
+}
+.driver-popover-next-btn:hover {
+    background: linear-gradient(135deg, #1e293b 0%, #243960 100%) !important;
+    border-color: #1e293b !important;
+    box-shadow: 0 4px 8px -2px rgba(15, 23, 42, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ── Disabled ────────────────────────────────────────────────────────── */
+.driver-popover-btn-disabled {
+    opacity: 0.3 !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+}
+
+/* ── Active element highlight ring — visible on ANY background ──────────── */
+.driver-active-element {
+    border-radius: 8px !important;
+    /* White gap → solid sky-blue ring → soft outer glow */
+    box-shadow:
+        0 0 0 2px #ffffff,
+        0 0 0 5px #0ea5e9,
+        0 0 0 8px rgba(14, 165, 233, 0.35),
+        0 0 24px rgba(14, 165, 233, 0.3) !important;
+}
+
+/*
+ * .driver-popover-arrow  ← DO NOT ADD RULES HERE
+ * This element uses CSS border tricks to create the pointer triangle.
+ * Any border/color override will shatter the triangle geometry.
+ */
+
+/* ── Injected progress bar ───────────────────────────────────────────── */
+.cx-progress-bar-track {
+    height: 3px;
+    background: #e2e8f0;
+    border-radius: 0;
+    overflow: hidden;
+    position: relative;
+}
+.cx-progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1);
+    border-radius: 0;
+    transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Injected skip link ──────────────────────────────────────────────── */
+.cx-skip-link {
+    font-size: 12px;
+    color: #94a3b8;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.15s;
+    margin-right: 4px;
+}
+.cx-skip-link:hover {
+    color: #64748b;
+}
+
+/* ── Reusable content components ─────────────────────────────────────── */
+
+/* Info / tip callout box */
+.cx-info-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 3px solid #0ea5e9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #0369a1;
+    line-height: 1.6;
+}
+
+/* Warning callout */
+.cx-warn-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 3px solid #f59e0b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #92400e;
+    line-height: 1.6;
+}
+
+/* Example box */
+.cx-example {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.6;
+    font-style: italic;
+}
+.cx-example strong {
+    font-style: normal;
+    color: #1e293b;
+}
+
+/* Checklist */
+.cx-checklist {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.cx-checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #334155;
+}
+.cx-check {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #16a34a;
+}

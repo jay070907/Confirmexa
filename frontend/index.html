@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Audit Automation & Communication Tool for Balance Confirmations">
+    <title>Confirmexa</title>
+
+    <!-- Inter Font (Local / Offline) -->
+    <link rel="stylesheet" href="css/fonts.css?v=2614">
+
+    <!-- Lucide Icons (Local / Offline) -->
+    <script src="vendor/lucide.min.js"></script>
+
+    <!-- Driver.js (Local / Offline) -->
+    <script src="vendor/driver.js.iife.js"></script>
+    <link rel="stylesheet" href="css/driver.css">
+    <link rel="stylesheet" href="css/driver-premium.css?v=2670">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/design-tokens.css?v=2614">
+    <link rel="stylesheet" href="css/main.css?v=2614">
+    <link rel="stylesheet" href="css/sidebar.css?v=2614">
+    <link rel="stylesheet" href="css/cards.css?v=2614">
+    <link rel="stylesheet" href="css/table.css?v=2614">
+    <link rel="stylesheet" href="css/forms.css?v=2614">
+    <link rel="stylesheet" href="css/modals.css?v=2614">
+    <link rel="stylesheet" href="css/toasts.css?v=2614">
+    <link rel="stylesheet" href="css/dashboard.css?v=2614">
+    <link rel="stylesheet" href="css/configuration.css?v=2614">
+    <link rel="stylesheet" href="css/auth.css?v=2614">
+    <link rel="stylesheet" href="css/settings.css?v=2614">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+
+<body>
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN LAYOUT (CSS Grid: sidebar + content)
+         ═══════════════════════════════════════════════════════ -->
+    <div class="app-layout" id="app-layout">
+
+        <!-- ── SIDEBAR ──────────────────────────────────── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon" id="logo-icon">
+                        <img src="assets/logo.png" alt="Confirmexa Logo" class="logo-img">
+                        <i data-lucide="panel-left-open" class="logo-icon-expand"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">Confirmexa</span>
+                        <a href="https://www.dhruvpatels.in/" target="_blank" class="logo-subtitle-link">
+                            <span class="logo-subtitle">DP's Automation</span>
+                        </a>
+                    </div>
+                </div>
+                <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Collapse sidebar">
+                    <i data-lucide="panel-left-close"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-label">Main</span>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#/dashboard" class="nav-item active" data-page="dashboard">
+                                <i data-lucide="layout-dashboard"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/batches" class="nav-item" data-page="batches">
+                                <i data-lucide="layers"></i>
+                                <span>Batches</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/evidence" class="nav-item" data-page="evidence">
+                                <i data-lucide="folder-archive"></i>
+                                <span>Evidence Vault</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/configuration" class="nav-item" data-page="configuration">
+                                <i data-lucide="sliders-horizontal"></i>
+                                <span>Configuration</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-label">System</span>
+                    <ul class="nav-list">
+                        <li>
+                            <a href="#/activity" class="nav-item" data-page="activity">
+                                <i data-lucide="scroll-text"></i>
+                                <span>Activity Log</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#/settings" class="nav-item" data-page="settings">
+                                <i data-lucide="settings"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer: Listener Status & Account Widget -->
+            <div class="sidebar-footer">
+<!-- Account widget is injected here by App._renderAccountWidget() -->
+                <div id="sidebar-account-slot"></div>
+                <div class="sidebar-version">v1.0.0</div>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT ─────────────────────────────── -->
+        <main class="main-content" id="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar" id="top-bar">
+                <div class="top-bar-left">
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                    <!-- Page-specific subtitle injected by each page renderer -->
+                    <p class="page-subtitle" id="page-subtitle"></p>
+                </div>
+                <!-- Top Bar Right Action Slot (for page-specific buttons) -->
+                <div class="top-bar-right" id="top-bar-actions"></div>
+            </header>
+
+
+            <!-- Page Content (dynamically rendered) -->
+            <div class="page-content" id="page-content">
+                <!-- Content injected by router -->
+                <div class="loading-state" id="loading-state">
+                    <div class="spinner"></div>
+                    <p>Loading...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ── MODAL CONTAINER ──────────────────────────────── -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header" id="modal-header">
+                <h2 class="modal-title" id="modal-title">Modal</h2>
+                <div class="modal-header-actions" id="modal-header-actions"></div>
+                <button class="btn-icon modal-close" id="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- ── TOAST CONTAINER ──────────────────────────────── -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- ── SCRIPTS ──────────────────────────────────────── -->
+    <script src="js/api.js?v=2614"></script>
+    <script src="js/toast.js?v=2614"></script>
+    <script src="js/modal.js?v=2614"></script>
+    <script src="js/components.js?v=2614"></script>
+    <script src="js/auth.js?v=2614"></script>
+    <script src="js/pages/dashboard.js?v=2614"></script>
+    <script src="js/pages/batches.js?v=2614"></script>
+
+    <script src="js/pages/evidence.js?v=2614"></script>
+    <script src="js/pages/activity.js?v=2614"></script>
+    <script src="js/pages/configuration.js?v=2614"></script>
+    <script src="js/pages/settings.js?v=2720"></script>
+    <script src="js/onboarding.js?v=2720"></script>
+    <script src="js/app.js?v=2614"></script>
+</body>
+
+</html>

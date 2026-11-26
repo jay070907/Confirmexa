@@ -1,0 +1,88 @@
+{
+  "name": "confirmexa",
+  "version": "1.0.0",
+  "description": "Confirmexa — Balance Confirmation Tool",
+  "main": "main.js",
+  "author": {
+    "name": "Dhruvpatels"
+  },
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win",
+    "dist:appx": "electron-builder --win appx"
+  },
+  "build": {
+    "appId": "com.yourcompany.confirmexa",
+    "productName": "Confirmexa",
+    "copyright": "Copyright © 2025 Dhruvpatels",
+
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "appx",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "logo.ico"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerIcon": "logo.ico",
+      "uninstallerIcon": "logo.ico",
+      "installerHeaderIcon": "logo.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Confirmexa",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+
+    "appx": {
+      "applicationId": "Confirmexa",
+      "backgroundColor": "#1a1a2e",
+      "displayName": "Confirmexa",
+      "identityName": "Dhruvpatels.Confirmexa",
+      "publisher": "CN=66C80F57-A44D-4828-BB31-D4158F30CF5E",
+      "publisherDisplayName": "Dhruvpatels",
+      "languages": ["en-US"],
+      "addAutoLaunchExtension": false,
+      "showNameOnTiles": false
+    },
+
+    "extraResources": [
+      {
+        "from": "../dist/confirmexa-server",
+        "to": "confirmexa-server",
+        "filter": ["**/*"]
+      }
+    ],
+
+    "files": [
+      "main.js",
+      "logo.ico",
+      "assets/**"
+    ],
+
+    "directories": {
+      "output": "../release",
+      "buildResources": "."
+    },
+
+    "compression": "maximum",
+    "removePackageScripts": true
+  },
+
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,420 @@
+/* ================================================================
+   CARDS — Summary cards, stat cards, info cards
+   ================================================================ */
+
+/* ── Summary Cards Grid ─────────────────────────────── */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+}
+
+/* ── Summary Grid (Forced row for detail pages) ──────── */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.summary-grid .summary-card {
+    padding: var(--space-4);
+    gap: var(--space-3);
+    height: 100%;
+    align-items: flex-start;
+    border-radius: var(--radius-xl);
+    flex-direction: column;
+}
+
+.summary-grid .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-1);
+}
+
+.summary-grid .card-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.summary-grid .card-label {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-400);
+}
+
+.summary-grid .card-value {
+    font-size: var(--font-size-2xl);
+    margin-top: -2px;
+}
+
+.summary-grid .card-meta {
+    font-size: 11px;
+    margin-top: auto;
+    width: 100%;
+}
+
+/* Sub-stats inside cards */
+.card-subs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: var(--space-3);
+    width: 100%;
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--color-neutral-100);
+}
+
+.sub-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--color-neutral-500);
+    padding: 2px 0;
+}
+
+.sub-stat-value {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-700);
+}
+
+.sub-stat.highlight {
+    color: var(--color-primary-600);
+    font-weight: var(--font-weight-semibold);
+}
+
+.sub-stat .pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 4px;
+    display: inline-block;
+}
+
+
+@media (max-width: 1440px) {
+    .summary-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: var(--space-2);
+    }
+
+    .summary-grid .summary-card {
+        padding: var(--space-3) var(--space-4);
+        gap: var(--space-3);
+    }
+
+    .summary-grid .card-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .summary-grid .card-value {
+        font-size: var(--font-size-lg);
+    }
+}
+
+@media (max-width: 1100px) {
+    .summary-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+    }
+}
+
+@media (max-width: 640px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ── Summary Card ───────────────────────────────────── */
+.summary-card {
+    background: var(--color-neutral-0);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.summary-card.interactive {
+    cursor: pointer;
+}
+
+.summary-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--color-primary-300);
+}
+
+.summary-card.active {
+    border-color: var(--color-primary-500);
+    background: var(--color-primary-50);
+    box-shadow: inset 0 0 0 1px var(--color-primary-500);
+}
+
+.summary-card.active::before {
+    opacity: 1;
+}
+
+.summary-card:hover::before {
+    opacity: 1;
+}
+
+
+/* Card accent colors */
+.summary-card.card-total::before {
+    background: var(--color-primary-500);
+}
+
+.summary-card.card-sent::before {
+    background: var(--color-info-500);
+}
+
+.summary-card.card-confirmed::before {
+    background: var(--color-success-500);
+}
+
+.summary-card.card-disputed::before {
+    background: var(--color-danger-500);
+}
+
+.summary-card.card-pending::before {
+    background: var(--color-warning-500);
+}
+
+.summary-card.card-warning::before {
+    background: var(--color-warning-500);
+    opacity: 1;
+    /* always visible for attention-needed card */
+}
+
+.summary-card.card-warning {
+    border-color: var(--color-warning-200);
+    background: linear-gradient(135deg, #fff, var(--color-warning-50) 200%);
+}
+
+.summary-card.card-warning:hover {
+    border-color: var(--color-warning-400);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+}
+
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.card-icon.icon-total {
+    background: var(--color-primary-50);
+    color: var(--color-primary-600);
+}
+
+.card-icon.icon-sent {
+    background: var(--color-info-50);
+    color: var(--color-info-600);
+}
+
+.card-icon.icon-confirmed {
+    background: var(--color-success-50);
+    color: var(--color-success-600);
+}
+
+.card-icon.icon-disputed {
+    background: var(--color-danger-50);
+    color: var(--color-danger-600);
+}
+
+.card-icon.icon-pending {
+    background: var(--color-warning-50);
+    color: var(--color-warning-600);
+}
+
+.card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-neutral-500);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-1);
+}
+
+.card-value {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.card-meta {
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-400);
+    margin-top: var(--space-1);
+}
+
+/* ── Info Card ──────────────────────────────────────── */
+.info-card {
+    background: var(--color-neutral-0);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xs);
+}
+
+.info-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+}
+
+.info-card-title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-800);
+}
+
+/* ── Batch Card (List Item) ─────────────────────────── */
+.batch-card {
+    background: var(--color-neutral-0);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.batch-card:hover {
+    border-color: var(--color-primary-200);
+    box-shadow: var(--shadow-sm);
+}
+
+.batch-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.batch-card-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-800);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.batch-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--color-neutral-500);
+}
+
+.batch-card-progress-wrapper {
+    flex: 1;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.progress-title {
+    font-weight: 600;
+    color: var(--color-neutral-800);
+}
+
+.progress-legend {
+    display: flex;
+    gap: 10px;
+    color: var(--color-neutral-500);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.bg-success { background: var(--color-success-500); }
+.bg-danger { background: var(--color-danger-500); }
+.bg-warning { background: var(--color-warning-400); }
+
+.progress-track {
+    width: 100%;
+    height: 6px;
+    background: var(--color-neutral-100);
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    transition: width 0.5s ease;
+}
+
+.fill-success { background: var(--color-success-500); }
+.fill-danger { background: var(--color-danger-500); }
+.fill-warning { background: var(--color-warning-400); }
+
+.batch-card-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
